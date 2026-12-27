@@ -68,7 +68,7 @@ export const api = {
 
   tryon: {
     getAssets: () => request<any[]>("/api/tryon/assets"),
-    fitAdvice: (data: { garment_name: string; user_question: string }) =>
+    fitAdvice: (data: { image_base64: string; base_garment?: string }) =>
       request<any>("/api/tryon/fit-advice", { method: "POST", body: JSON.stringify(data) }),
   },
 

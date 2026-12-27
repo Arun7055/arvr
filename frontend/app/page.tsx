@@ -1,79 +1,81 @@
 import Link from "next/link";
-import { ArrowUpRight, Layers, Cpu, CloudSun, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Layers, Sparkles, ScanLine, ZoomIn } from "lucide-react";
 
 const WORKFLOW = [
   {
     step: "01",
-    title: "Describe or Capture",
-    body: "Type a fabric prompt, set a budget in ₹, or snap photos of your existing closet. No 3D modeling skills or studio lighting required.",
+    title: "Select a Base Garment",
+    body: "Start with a 3D hoodie, t-shirt, or shorts mesh loaded directly in your browser with studio lighting.",
   },
   {
     step: "02",
-    title: "AI Material & Style Reasoning",
-    body: "Fast LLM inference translates natural language into PBR surface parameters, color-coordinated outfits, and weather-appropriate layering.",
+    title: "Prompt or Scan Real Fabric",
+    body: "Describe a material in plain English—or hold any real piece of clothing up to your camera to clone its exact color and textile.",
   },
   {
     step: "03",
-    title: "Real-Time Browser Rendering",
-    body: "Everything renders client-side—interactive 3D garments and webcam AR overlays run directly on your laptop or phone with zero GPU wait.",
+    title: "Inspect at Macro Scale",
+    body: "Rotate 360° and zoom right into the weave to compare sheen, bump depth, and surface grain in real time.",
   },
 ];
 
 const HIGHLIGHTS = [
   {
+    icon: ScanLine,
+    label: "Live Fabric Scanner",
+    value: "Point your camera at any real garment to extract its hex color, weave type, and roughness onto a 3D digital twin.",
+  },
+  {
     icon: Layers,
-    label: "Digital Fabric Twins",
-    value: "Live PBR control over roughness, sheen, weave, and custom decals.",
+    label: "Procedural PBR Synthesis",
+    value: "Distinct weave, knit, twill, and grain maps generated live for wool, silk, cotton, nylon, denim, and leather.",
   },
   {
-    icon: Cpu,
-    label: "Client-Side AR",
-    value: "Live webcam try-on runs locally in your browser—video never leaves your device.",
+    icon: Sparkles,
+    label: "AI Material Controls",
+    value: "Fast LLM reasoning converts natural-language descriptions into physically accurate surface parameters.",
   },
   {
-    icon: CloudSun,
-    label: "Weather-Aware Closet",
-    value: "Pulls live local temperature, humidity, and rain data to plan daily outfits.",
-  },
-  {
-    icon: ShieldCheck,
-    label: "Installable PWA",
-    value: "Works as a full desktop web studio and installs as a native-feel app on mobile.",
+    icon: ZoomIn,
+    label: "Macro Fabric Inspection",
+    value: "Built-in camera zoom and orbit controls let you examine surface texture and light response up close.",
   },
 ];
 
 export default function LandingPage() {
   return (
     <div className="space-y-12">
-      {/* Editorial Hero */}
+      {/* Hero */}
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 md:p-14">
         <span className="inline-block rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 text-[11px] font-mono tracking-wider text-[var(--muted)]">
-          ATELIER.AI — VIRTUAL FASHION ENGINE
+          ATELIER.AI — 3D FABRIC & GARMENT STUDIO
         </span>
 
         <h1 className="mt-5 max-w-3xl text-3xl md:text-5xl font-bold tracking-tight leading-[1.12]">
-          From fabric physics to daily outfits—engineered for the browser.
+          Real-time 3D garment design and fabric physics—right in your browser.
         </h1>
 
         <p className="mt-4 max-w-2xl text-sm md:text-base text-[var(--muted)] leading-relaxed">
-          Most virtual fashion tools lock you behind heavy downloads or slow cloud renders.
-          Atelier.AI combines real-time 3D material synthesis, constraint-based styling, and
-          on-device AR into one lightweight workspace.
+          Turn plain-English prompts or real-world camera scans into tactile digital fabric twins.
+          Compare heavyweight wool, liquid silk, matte cotton, and technical nylon on interactive
+          3D garments with zero render wait.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             href="/studio"
-            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] hover:opacity-90 transition"
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-fg)] hover:opacity-90 transition"
           >
             Launch 3D Studio
             <ArrowUpRight className="h-4 w-4" />
           </Link>
+
           <Link
-            href="/shopper"
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 text-sm font-semibold hover:bg-[var(--surface-hover)] transition"
+            href="/tryon"
+            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-6 py-3 text-sm font-semibold hover:border-[var(--accent)] transition"
           >
-            Open AI Shopper
+            <ScanLine className="h-4 w-4 text-[var(--accent)]" />
+            Open Fabric Scanner
           </Link>
         </div>
       </section>
@@ -81,9 +83,9 @@ export default function LandingPage() {
       {/* How It Works */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight">How the Platform Works</h2>
+          <h2 className="text-lg font-semibold tracking-tight">How the Studio Works</h2>
           <p className="text-xs text-[var(--muted)]">
-            A three-stage pipeline connecting language reasoning to live visual output.
+            From text prompt or live camera capture to physically based 3D material in three steps.
           </p>
         </div>
 
@@ -103,9 +105,9 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Under the Hood */}
+      {/* Capabilities */}
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8">
-        <h2 className="text-base font-semibold tracking-tight mb-5">Built for Real-World Use</h2>
+        <h2 className="text-base font-semibold tracking-tight mb-5">Engineered for Detail</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {HIGHLIGHTS.map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex items-start gap-3.5">
